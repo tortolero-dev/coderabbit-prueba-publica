@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=https://www.coderabbit.ai/integrations/schema.v2.json
+language: "es"
+tone_instructions: "Español llano y breve. Explica primero la consecuencia y después el arreglo."
+reviews:
+  profile: "chill"
+  review_details: true
+  auto_review:
+    enabled: true
+    drafts: false
+  path_instructions:
+    - path: "src/store/data/**"
+      instructions: "Ruta sensible: revisa inyección de SQL, permisos y fuga de datos entre dueños."
+    - path: "src/store/domain/**"
+      instructions: "El dinero va en centavos enteros. Señala cualquier uso de float y cualquier regla de negocio nueva sin prueba."
+knowledge_base:
+  learnings:
+    scope: "local"
