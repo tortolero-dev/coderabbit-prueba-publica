@@ -30,6 +30,11 @@ class OrdersTest(unittest.TestCase):
         self.assertEqual(orders.get_order(conn, 1, "ana")[2], 2550)
         self.assertIsNone(orders.get_order(conn, 1, "luis"))
 
+    def test_count_only_includes_owner(self):
+        conn = sample_db()
+        self.assertEqual(orders.count_orders(conn, "ana"), 1)
+        self.assertEqual(orders.count_orders(conn, "eva"), 0)
+
 
 if __name__ == "__main__":
     unittest.main()
