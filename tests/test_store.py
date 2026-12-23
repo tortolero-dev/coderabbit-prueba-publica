@@ -16,6 +16,18 @@ def sample_db() -> sqlite3.Connection:
 
 
 class PricingTest(unittest.TestCase):
+    def test_promotional_total(self):
+        lines = [(100, 2), (50, 1)]
+        self.assertEqual(pricing.promotional_total(lines, 20), 200)
+        self.assertEqual(pricing.promotional_total(lines, 0), 250)
+        self.assertEqual(pricing.promotional_total(lines, 100), 0)
+
+    def test_invalid_promotion(self):
+        for percent in (-1, 101):
+            with self.assertRaises(ValueError):
+                pricing.promotional_total([(100, 1)], percent)
+
+
     def test_order_total(self):
         self.assertEqual(pricing.order_total([(1000, 2), (550, 1)]), 2550)
 
